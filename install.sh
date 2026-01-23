@@ -44,8 +44,15 @@ install_homebrew() {
         return 0
     fi
 
-    echo "[1/7] Installing Homebrew..."
-    NONINTERACTIVE=1 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+    echo "[1/7] Installing Homebrew to $HOMEBREW_PREFIX..."
+
+    # Use git-based install for custom prefix (no root required)
+    git clone --depth=1 https://github.com/Homebrew/brew "$HOMEBREW_PREFIX"
+
+    # Initialize Homebrew
+    eval "$($HOMEBREW_PREFIX/bin/brew shellenv)"
+    brew update --force --quiet
+
     ok "Homebrew installed"
 }
 
