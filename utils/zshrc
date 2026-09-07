@@ -114,5 +114,12 @@ source $ZSH/oh-my-zsh.sh
 
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
-command -v pyenv >/dev/null || export PATH="$PYENV_ROOT/bin:$PATH"
-eval "$(pyenv init -)"
+
+# ---- tools installed by perfect_terminal/script.sh ----
+
+# Make sure the locale is UTF-8 (powerlevel10k icons and nvitop's TUI need it).
+[[ ${LANG:-} == *[Uu][Tt][Ff](-|)8* ]] || export LANG=C.UTF-8
+
+# uv, and the executables installed with `uv tool install` (nvitop, ...).
+export PATH="$HOME/.local/bin:$PATH"
+command -v uv >/dev/null && eval "$(uv generate-shell-completion zsh)"
