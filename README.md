@@ -43,3 +43,15 @@ Example: `GPU_TOOLS=1 SKIP_UPGRADE=1 bash script.sh`
 `utils/zshrc` is copied to `~/.zshrc`. Besides the oh-my-zsh setup it adds
 `~/.local/bin` to `PATH`, enables uv completions, and falls back to a UTF-8
 locale when none is set.
+
+## Prompt layout
+
+`utils/p10k.zsh` sets up a two-line prompt. Line 1 has the OS icon, the directory
+and git status. Line 2 has the prompt character, with the right-side segments
+(exit status, command duration, virtualenv, ...) on the same line.
+
+The right segments are on line 2 on purpose. If they were on line 1, p10k would
+pad that line to the full terminal width. Terminals that rewrap lines on resize
+(Ghostty, iTerm2, ...) would then leave stale copies of the prompt on screen
+whenever the window shrinks. The right prompt on line 2 hides itself
+automatically when your command gets long enough to reach it.
